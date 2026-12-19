@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HopeBridge — Home &amp; Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@700&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@500;700&family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+<style>
+:root{--g:#176b45;--gl:#e5f5ea;--pe:#ffede3;--tx:#111e18;--mu:#3c4a42;--bd:#bbcac0;--or:#d97707}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/26px Lato,sans-serif;background:#f4fff6;color:var(--mu);padding-bottom:96px}
+a{text-decoration:none;color:inherit}
+.ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;white-space:nowrap;font-size:24px;display:inline-block}
+.mono{font-family:'Spline Sans Mono',monospace;font-weight:700}
+h1,h2,.serif{font-family:'Crimson Text',serif;font-weight:700;color:var(--tx)}
+b,.b{font-weight:700}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid var(--bd);box-shadow:0 1px 1px #0000000d}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;gap:8px;align-items:center}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center}
+.brand .serif{font-size:20px;line-height:20px;color:var(--g)}
+.brand small{display:block;font-size:12px;line-height:16px;letter-spacing:.3px;font-weight:700;margin-top:5px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{display:flex;gap:4px;align-items:center;padding:8px 16px;border-radius:12px;font-size:15px;line-height:20px;font-weight:700;letter-spacing:.2px}
+nav a.on{background:var(--gl);color:#002111}
+nav .ms{font-size:17px}
+.tools{display:flex;gap:8px;align-items:center}
+.lang{display:flex;gap:4px;padding:5px;border:1px solid var(--bd);border-radius:99px;background:#f4fff6}
+.lang button{border:0;background:none;border-radius:99px;padding:4px 8px;font:700 12px/16px Lato,sans-serif;color:var(--mu);cursor:pointer}
+.lang button.on{background:var(--g);color:#fff}
+.round{width:44px;height:44px;border-radius:99px;background:var(--gl);color:var(--g);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+main{display:flex;flex-direction:column;gap:48px;padding-top:32px;padding-bottom:32px}
+.card{background:#fff;border:1px solid var(--bd);box-shadow:0 1px 1px #0000000d}
+.hero{border-radius:24px;padding:33px;display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--gl);color:#002111;border-radius:99px;padding:4px 16px;font:700 12px/16px Lato;letter-spacing:.3px}
+.hero h1{font-size:48px;line-height:56px;letter-spacing:-.5px;margin:24px 0}
+.hero p.lead{max-width:641px;letter-spacing:.1px;margin-bottom:24px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:52px;padding:14px 24px;border-radius:12px;font:700 15px/20px Lato;letter-spacing:.2px;border:1px solid transparent;cursor:pointer}
+.p{background:var(--g);color:#fff}.o{background:#fff;color:var(--g);border-color:var(--g)}.s{background:var(--gl);color:#002111}
+.stats{display:flex;flex-wrap:wrap;gap:24px;border-top:1px solid var(--bd);padding-top:9px}
+.stats .mono{display:block;color:var(--g);font-size:20px;line-height:28px}
+.stats span{font-size:15px;line-height:22px;letter-spacing:.15px}
+.hub{background:var(--g);border:1px solid var(--bd);border-radius:20px;padding:25px;display:flex;flex-direction:column;gap:16px;color:#fff}
+.hub .top{display:flex;justify-content:space-between;align-items:center}
+.hub .top span:first-child{background:#ffffff26;border-radius:99px;padding:4px 8px;font:700 12px/16px Lato;letter-spacing:.3px}
+.step{display:flex;gap:16px;align-items:center;background:#ffffff1a;border-radius:16px;padding:8px;margin-bottom:8px}
+.step i{width:40px;height:40px;border-radius:99px;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center;flex:none}
+.step b{display:block;font-size:15px;line-height:20px;letter-spacing:.2px}
+.step small{display:block;font:700 12px/16px Lato;letter-spacing:.3px;color:#ffffffe6;margin-top:5px}
+.listen{background:var(--gl);border-radius:16px;padding:16px;display:flex;gap:8px;align-items:center;justify-content:space-between;color:#002111;font-weight:700;font-size:15px;line-height:22px}
+.listen span{display:flex;gap:8px;align-items:center}
+.sh{margin-bottom:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.sh h2{font-size:34px;line-height:42px;letter-spacing:-.25px}
+.sh p{letter-spacing:.1px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tile{border-radius:16px;padding:25px;display:flex;flex-direction:column;gap:16px;align-self:start}
+.tile .r{display:flex;justify-content:space-between;align-items:center}
+.ico{width:56px;height:56px;border-radius:16px;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center}
+.tag{background:var(--gl);color:#002111;border-radius:99px;padding:4px 8px;font:700 12px/16px Lato;letter-spacing:.3px}
+.pe{background:var(--pe)!important;color:#2f1500}
+.tile h3,.job h3{font:700 20px/28px Lato;color:var(--tx)}
+.tile p,.job p{font-size:15px;line-height:22px;letter-spacing:.15px}
+.open{color:var(--g);font:700 15px/20px Lato;letter-spacing:.2px;display:flex;gap:4px;align-items:center}
+.open .ms{font-size:17px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.job{min-width:0;border-radius:16px;overflow:hidden;padding:1px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 2px #0000000d}
+.jt{height:176px;border-bottom:1px solid var(--bd);padding:16px 24px 17px;display:flex;flex-direction:column;justify-content:space-between}
+.jt .r{display:flex;justify-content:space-between;align-items:center}
+.jt .r span{background:#fff;border-radius:99px;padding:4px 8px;font:700 12px/16px Lato;letter-spacing:.3px;color:var(--tx)}
+.jt .r span:first-child{border:1px solid var(--bd);color:var(--g);padding:5px 9px}
+.jt .id{display:flex;gap:16px;align-items:center}
+.jt .id i{width:64px;height:64px;border-radius:99px;background:#fff;border:1px solid var(--bd);box-shadow:0 1px 1px #0000000d;display:flex;align-items:center;justify-content:center;color:var(--g)}
+.jt .id i .ms{font-size:34px}
+.jt .id b{display:block;font-size:17px;line-height:24px;color:#002111}
+.jt .id small{font-size:15px;line-height:22px;letter-spacing:.15px}
+.jb{padding:24px;display:flex;flex-direction:column;gap:8px}
+.jb .r{display:flex;justify-content:space-between;align-items:center}
+.jb .mono{color:var(--g);font-size:14px;line-height:20px}
+.jf{display:flex;gap:8px;padding:8px 24px 24px}
+.jf .btn{flex:1;min-height:48px}
+.jf .round{width:48px;height:48px}
+footer{background:#fff;border-top:1px solid var(--bd);margin-top:48px}
+footer .wrap{display:flex;gap:24px;padding-top:32px;padding-bottom:32px}
+footer .wrap>div{flex:1;min-width:0}
+footer h4{font:700 15px/20px Lato;color:var(--tx);letter-spacing:.2px;margin-bottom:4px}
+footer p,footer a{display:block;font-size:15px;line-height:22px;letter-spacing:.15px}
+footer .fb{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+footer .fb i{width:36px;height:36px;border-radius:12px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center}
+footer .fb .ms{font-size:17px}
+footer .fb span{font:700 20px/28px 'Crimson Text',serif;color:var(--g)}
+.fab{position:fixed;right:24px;bottom:24px;background:var(--g);color:#fff;border:0;border-radius:99px;padding:16px 24px;display:flex;gap:8px;align-items:center;font:700 15px/20px Lato;letter-spacing:.2px;box-shadow:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a;cursor:pointer;z-index:5}
+/* Apply form */
+.modal{position:fixed;inset:0;background:#111e1880;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.show{display:flex}
+.box{background:#fff;border-radius:24px;border:1px solid var(--bd);padding:32px;width:100%;max-width:440px;position:relative}
+.box h2{font-size:28px;line-height:36px;margin-bottom:4px}
+.box label{display:block;font-weight:700;font-size:15px;color:var(--tx);margin:16px 0 4px}
+.box input{width:100%;min-height:48px;border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font:400 17px Lato;background:#f4fff6}
+.box input:focus{outline:2px solid var(--g);border-color:var(--g)}
+.box input.bad{border-color:#b3261e}
+.err{color:#b3261e;font-size:13px;line-height:18px;min-height:18px}
+.box .btn{width:100%;margin-top:20px}
+.box .btn:disabled{opacity:.7;cursor:wait}
+.msg{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:15px;line-height:22px;display:none}
+.msg.ok{display:block;background:var(--gl);color:#002111}
+.msg.no{display:block;background:#fdecea;color:#b3261e}
+.x{position:absolute;right:16px;top:16px;width:36px;height:36px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,1fr)}.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{flex-wrap:wrap}}
+@media(max-width:640px){.jobs{grid-template-columns:1fr}body{font-size:16px}.wrap{padding:0 16px}.hero{padding:20px}.hero h1{font-size:34px;line-height:42px}.grid3{grid-template-columns:1fr}.sh h2{font-size:28px;line-height:36px}.tools{width:100%;justify-content:space-between}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap}.listen{flex-wrap:wrap}.fab{right:16px;bottom:16px}}
+.fm{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.fm label{font:700 14px/20px Lato,sans-serif;color:var(--tx)}
+.fm input,.fm select{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;font:400 16px Lato,sans-serif;background:#fff;color:var(--tx)}
+.fm input.bad,.fm select.bad{border-color:#b3261e}
+.fm .err{color:#b3261e;font-size:13px;min-height:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{margin-top:12px;padding:16px;border-radius:16px;background:var(--gl);color:#002111}
+.res.warn{background:var(--pe);color:#2f1500}
+.res b{font-family:'Crimson Text',serif;font-size:20px}
+.appl{border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px;background:#fff;display:flex;flex-direction:column;gap:4px}
+.co-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.co{padding:24px;display:flex;flex-direction:column;gap:6px}
+@media(max-width:700px){.row2,.co-grid{grid-template-columns:1fr}}
+.sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.sk{padding:20px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--bd);border-radius:16px;background:#fff}
+.sk.rec{border:2px solid var(--g);background:var(--gl)}
+.sk h3{font-family:'Crimson Text',serif;font-size:20px;color:var(--tx)}
+.sk .lvl{font:700 12px/16px Lato;letter-spacing:.3px;color:var(--g)}
+@media(max-width:1000px){.sk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.sk-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><span class="logo"><span class="ms">eco</span></span><span><span class="serif">HopeBridge</span><small>Learn Skills. Find Jobs. Build a Better Future.</small></span></a>
+  <nav aria-label="Main navigation">
+    <a class="on" href="#top"><span class="ms">home</span>Home</a>
+    <a href="#jobs"><span class="ms">work</span>Jobs</a>
+    <a href="#ability"><span class="ms">psychology</span>Job Match</a>
+    <a href="#skills"><span class="ms">school</span>Skill Training</a>
+    <a href="#ability"><span class="ms">psychology</span>Ability Check</a><a href="#status"><span class="ms">assignment_turned_in</span>My Status</a><a href="#companies"><span class="ms">apartment</span>Companies</a><a href="#dash"><span class="ms">login</span>Login</a>
+  </nav>
+  <div class="tools">
+    <div class="lang"><button class="on">English</button><button>தமிழ்</button><button>हिन्दी</button></div>
+    <button class="round" data-say="HopeBridge. Learn skills. Find jobs. Build a better future." aria-label="Listen to page summary"><span class="ms">volume_up</span></button>
+  </div>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="card hero">
+    <div>
+      <span class="pill"><span class="ms" style="font-size:17px">verified</span>Free &amp; Accessible • Tamil • English • Hindi</span>
+      <h1>Your Future Shouldn't Be<br>Limited by Your Education.</h1>
+      <p class="lead">Learn practical skills with voice guidance, discover local jobs that need zero degrees, and build your verified Skill Passport to earn with dignity.</p>
+      <div class="btns">
+        <a class="btn p" href="#dash"><span class="ms">arrow_forward</span>Get Started</a>
+        <a class="btn o" href="#jobs"><span class="ms">work</span>Explore Jobs</a>
+        <a class="btn s" href="#dash"><span class="ms">login</span>Login</a>
+      </div>
+      <div class="stats">
+        <div><span class="mono">12,400+</span><span>Community Workers</span></div>
+        <div><span class="mono">850+</span><span>No-Education Jobs</span></div>
+        <div><span class="mono">100% Free</span><span>Skill Courses &amp; Voice Help</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="hub">
+        <div class="top"><span>Community Livelihood Hub</span><span class="ms">hub</span></div>
+        <div>
+          <div class="step"><i><span class="ms">school</span></i><div><b>1. Learn Practical Skills</b><small>Free voice &amp; video lessons in your language</small></div></div>
+          <div class="step"><i><span class="ms">workspace_premium</span></i><div><b>2. Earn Your Skill Passport</b><small>Show real craft work instead of degrees</small></div></div>
+          <div class="step" style="margin:0"><i><span class="ms">payments</span></i><div><b>3. Find Safe Local Work</b><small>Apply directly to verified nearby employers</small></div></div>
+        </div>
+      </div>
+      <div class="listen"><span><span class="ms">support_agent</span>Need help reading? Tap to hear this page.</span><button class="btn p" style="min-height:44px;padding:12px 16px" data-say="HopeBridge helps you learn free skills, find jobs without education, and build a verified Skill Passport.">Listen</button></div>
+    </div>
+  </section>
+
+  <section id="dash">
+    <div class="sh"><div><h2>What would you like to do today?</h2><p>Choose a simple card below — large buttons, voice instructions, and zero paperwork.</p></div></div>
+    <div class="grid3">
+      <a class="card tile" href="#jobs"><div class="r"><div class="ico"><span class="ms">work</span></div><span class="tag">850+ Open</span></div><div><h3>Find Jobs</h3><p>Browse local workshop, retail, and home-based jobs<br>near your village or city.</p></div><span class="open">Open<span class="ms">arrow_forward</span></span></a>
+      <a class="card tile" href="#jobs"><div class="r"><div class="ico"><span class="ms">volunteer_activism</span></div><span class="tag pe">No Degree</span></div><div><h3>Jobs Without Education</h3><p>Tailoring, embroidery, pottery, garlands, candle making, packaging &amp; home work.</p></div><span class="open">Open<span class="ms">arrow_forward</span></span></a>
+      <a class="card tile" href="#skills"><div class="r"><div class="ico"><span class="ms">school</span></div><span class="tag">9 Courses</span></div><div><h3>Free Skill Training</h3><p>Step-by-step video and audio lessons in tailoring, crafts, computers &amp; more.</p></div><span class="open">Open<span class="ms">arrow_forward</span></span></a>
+      <a class="card tile" href="#ability"><div class="r"><div class="ico"><span class="ms">psychology</span></div><span class="tag">Smart Match</span></div><div><h3>Find My Career Path</h3><p>Answer 6 easy questions about your abilities to get fair, tailored job &amp; course matches.</p></div><span class="open">Open<span class="ms">arrow_forward</span></span></a>
+      <a class="card tile" href="#skills"><div class="r"><div class="ico pe"><span class="ms">workspace_premium</span></div><span class="tag pe">Skill Passport</span></div><div><h3>Skill-to-Earn</h3><p>Complete practical craft tasks, upload photos, and unlock your verified Skill Passport.</p></div><span class="open">Open<span class="ms">arrow_forward</span></span></a>
+      <a class="card tile" href="#status"><div class="r"><div class="ico"><span class="ms">assignment_turned_in</span></div><span class="tag">Track Status</span></div><div><h3>My Applications</h3><p>Check your applied jobs, employer callbacks, and saved opportunities anytime.</p></div><span class="open">Open<span class="ms">arrow_forward</span></span></a>
+      <a class="card tile" href="#ability"><div class="r"><div class="ico"><span class="ms">fitness_center</span></div><span class="tag">Quick Check</span></div><div><h3>Check My Ability</h3><p>Enter your height, weight, and answer 5 simple questions about your strength and focus.</p></div><span class="open">Open<span class="ms">arrow_forward</span></span></a>
+    </div>
+  </section>
+
+  <section id="jobs">
+    <div class="sh" style="align-items:center"><div><h2>Popular Jobs Without Education</h2><p>Tap the speaker button on any job to hear details aloud.</p></div><a class="btn o" style="min-height:48px" href="#jobs">View All 10 Categories<span class="ms" style="font-size:17px">arrow_forward</span></a></div>
+    <div class="jobs">
+      <article class="card job"><div>
+        <div class="jt" style="background:var(--gl)"><div class="r"><span>Craft • Textile</span><span>6 hrs / day</span></div><div class="id"><i><span class="ms">content_cut</span></i><div><b>Sewing &amp; Garments</b><small>Center or Home</small></div></div></div>
+        <div class="jb"><div class="r"><span class="tag">No Education Needed</span><span class="mono">₹450 / day</span></div><h3>Tailoring &amp; Stitching</h3><p>Stitch cotton bags and school uniforms at a local community center or from home. 6 hrs/day • Madurai.</p></div></div>
+        <div class="jf"><button class="btn p" data-apply="Tailoring &amp; Stitching">Apply Now</button><button class="round" data-say="Tailoring and stitching. Stitch cotton bags and school uniforms. 450 rupees per day. Madurai." aria-label="Listen to Tailoring job"><span class="ms">volume_up</span></button></div>
+      </article>
+      <article class="card job"><div>
+        <div class="jt" style="background:var(--pe)"><div class="r"><span style="color:#2f1500">Eco • Craft</span><span>Flexible hrs</span></div><div class="id"><i style="color:var(--or)"><span class="ms">shopping_bag</span></i><div><b style="color:#2f1500">Paper Bags &amp; Baskets</b><small>Materials Delivered</small></div></div></div>
+        <div class="jb"><div class="r"><span class="tag">Home-Based Option</span><span class="mono">₹380 / day</span></div><h3>Paper Bags &amp; Handicrafts</h3><p>Fold and glue eco-friendly paper carry bags for local shops. Materials delivered to your home. Flexible hrs • Coimbatore.</p></div></div>
+        <div class="jf"><button class="btn p" data-apply="Paper Bags &amp; Handicrafts">Apply Now</button><button class="round" data-say="Paper bags and handicrafts. Fold and glue paper carry bags at home. 380 rupees per day. Coimbatore." aria-label="Listen to Paper Bags job"><span class="ms">volume_up</span></button></div>
+      </article>
+      <article class="card job"><div>
+        <div class="jt" style="background:var(--gl)"><div class="r"><span>Sitting • Floral</span><span>5 hrs / day</span></div><div class="id"><i><span class="ms">local_florist</span></i><div><b>Jasmine &amp; Marigold</b><small>Morning Market Team</small></div></div></div>
+        <div class="jb"><div class="r"><span class="tag">Morning Shift</span><span class="mono">₹400 / day</span></div><h3>Flower Garlands</h3><p>Weave fresh jasmine and marigold garlands for morning markets. Sitting work, friendly team. 5 hrs/day • Trichy.</p></div></div>
+        <div class="jf"><button class="btn p" data-apply="Flower Garlands">Apply Now</button><button class="round" data-say="Flower garlands. Weave jasmine and marigold garlands for morning markets. 400 rupees per day. Trichy." aria-label="Listen to Flower Garlands job"><span class="ms">volume_up</span></button></div>
+      </article>
+        <article class="card job"><div>
+        <div class="jt" style="background:var(--pe)"><div class="r"><span style="color:#2f1500">Packing • Home Based</span><span style="color:#2f1500">4 hrs / day</span></div><div class="id"><i style="color:var(--or)"><span class="ms">inventory_2</span></i><div><b style="color:#2f1500">Incense &amp; Candle Packing</b><small style="color:#2f1500">Materials Provided</small></div></div></div>
+        <div class="jb"><div class="r"><span class="tag">Home-Based Option</span><span class="mono">₹350 / day</span></div><h3>Agarbatti &amp; Candle Packing</h3><p>Pack incense sticks and handmade candles into boxes for local shops. Sitting work, materials provided. 4 hrs/day • Madurai.</p></div></div>
+        <div class="jf"><button class="btn p" data-apply="Agarbatti and Candle Packing">Apply Now</button><button class="round" data-say="Agarbatti and candle packing. Pack incense sticks and candles into boxes. 350 rupees per day. Madurai." aria-label="Listen to Packing job"><span class="ms">volume_up</span></button></div>
+      </article>
+      <article class="card job"><div>
+        <div class="jt" style="background:var(--gl)"><div class="r"><span>Craft • Clay</span><span>6 hrs / day</span></div><div class="id"><i><span class="ms">palette</span></i><div><b>Clay Diyas &amp; Pottery</b><small>Studio Team</small></div></div></div>
+        <div class="jb"><div class="r"><span class="tag">Training Provided</span><span class="mono">₹420 / day</span></div><h3>Pottery &amp; Clay Craft Helper</h3><p>Help shape, dry and paint clay diyas and pots at a studio under an experienced trainer. 6 hrs/day • Coimbatore.</p></div></div>
+        <div class="jf"><button class="btn p" data-apply="Pottery and Clay Craft Helper">Apply Now</button><button class="round" data-say="Pottery and clay craft helper. Shape and paint clay diyas and pots. 420 rupees per day. Coimbatore." aria-label="Listen to Pottery job"><span class="ms">volume_up</span></button></div>
+      </article>
+      <article class="card job"><div>
+        <div class="jt" style="background:var(--pe)"><div class="r"><span style="color:#2f1500">Embroidery • Textile</span><span style="color:#2f1500">6 hrs / day</span></div><div class="id"><i style="color:var(--or)"><span class="ms">ink_pen</span></i><div><b style="color:#2f1500">Hand Embroidery</b><small style="color:#2f1500">Boutique Work</small></div></div></div>
+        <div class="jb"><div class="r"><span class="tag">No Education Needed</span><span class="mono">₹430 / day</span></div><h3>Hand Embroidery Worker</h3><p>Hand embroidery on sarees and blouses for a boutique. Work from the centre or at home. 6 hrs/day • Salem.</p></div></div>
+        <div class="jf"><button class="btn p" data-apply="Hand Embroidery Worker">Apply Now</button><button class="round" data-say="Hand embroidery worker. Embroidery on sarees and blouses. 430 rupees per day. Salem." aria-label="Listen to Embroidery job"><span class="ms">volume_up</span></button></div>
+      </article>
+      <article class="card job"><div>
+        <div class="jt" style="background:var(--gl)"><div class="r"><span>Finishing • Garments</span><span>8 hrs / day</span></div><div class="id"><i><span class="ms">checkroom</span></i><div><b>Garment Checking &amp; Packing</b><small>Factory Floor</small></div></div></div>
+        <div class="jb"><div class="r"><span class="tag">Entry Level</span><span class="mono">₹400 / day</span></div><h3>Garment Finishing &amp; Packing</h3><p>Check, fold and pack finished garments for export shops. Safe working floor with breaks. 8 hrs/day • Tiruppur.</p></div></div>
+        <div class="jf"><button class="btn p" data-apply="Garment Finishing and Packing">Apply Now</button><button class="round" data-say="Garment finishing and packing. Check, fold and pack garments. 400 rupees per day. Tiruppur." aria-label="Listen to Garment job"><span class="ms">volume_up</span></button></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="ability" class="card" style="padding:33px;">
+    <div class="sh"><div><h2>Check Your Work Ability</h2><p>Enter your height and weight, then answer 5 quick questions. This helps suggest suitable jobs. It is not a medical test.</p></div></div>
+    <form id="abForm" class="fm" novalidate>
+      <div class="row2">
+        <div><label for="ht">Height (cm)</label><input id="ht" type="number" min="120" max="220" placeholder="e.g. 160"><div class="err" id="e-ht"></div></div>
+        <div><label for="wt">Weight (kg)</label><input id="wt" type="number" min="30" max="150" placeholder="e.g. 55"><div class="err" id="e-wt"></div></div>
+      </div>
+      <div class="qrow"><label for="q1">1. I can keep my attention on one task for a long time</label><select id="q1"><option value="">Choose…</option><option value="1">1 - Rarely</option><option value="2">2 - Sometimes</option><option value="3">3 - Often</option><option value="4">4 - Very often</option><option value="5">5 - Always</option></select></div>
+      <div class="qrow"><label for="q2">2. I stay calm when work gets busy or stressful</label><select id="q2"><option value="">Choose…</option><option value="1">1 - Rarely</option><option value="2">2 - Sometimes</option><option value="3">3 - Often</option><option value="4">4 - Very often</option><option value="5">5 - Always</option></select></div>
+      <div class="qrow"><label for="q3">3. I can learn a new skill step by step</label><select id="q3"><option value="">Choose…</option><option value="1">1 - Rarely</option><option value="2">2 - Sometimes</option><option value="3">3 - Often</option><option value="4">4 - Very often</option><option value="5">5 - Always</option></select></div>
+      <div class="qrow"><label for="q4">4. I work well with other people</label><select id="q4"><option value="">Choose…</option><option value="1">1 - Rarely</option><option value="2">2 - Sometimes</option><option value="3">3 - Often</option><option value="4">4 - Very often</option><option value="5">5 - Always</option></select></div>
+      <div class="qrow"><label for="q5">5. I can follow instructions and finish work on time</label><select id="q5"><option value="">Choose…</option><option value="1">1 - Rarely</option><option value="2">2 - Sometimes</option><option value="3">3 - Often</option><option value="4">4 - Very often</option><option value="5">5 - Always</option></select></div>
+      <div class="err" id="e-ab"></div>
+      <button class="btn p" type="submit">Check My Ability</button>
+      <div id="abResult" role="status"></div>
+    </form>
+  </section>
+
+  <section id="skills" class="card" style="padding:33px;">
+    <div class="sh"><div><h2>Skills for You</h2><p>Skills to learn based on your ability result. Take the Ability Check above to see which ones are recommended for you.</p></div></div>
+    <div class="sk-grid">
+      <article class="sk" data-level="strong steady"><span class="lvl">HAND SKILLS</span><h3>Tailoring &amp; Stitching</h3><p class="muted">Hand and machine stitching for bags, uniforms and clothes. No education needed.</p><p class="muted"><b>Training:</b> Ask your local centre about dates.</p><button class="btn o" style="min-height:40px;padding:8px 14px" data-say="Tailoring and stitching skill. Hand and machine stitching for bags, uniforms and clothes. No education needed.">Hear details</button></article>
+      <article class="sk" data-level="strong"><span class="lvl">HAND SKILLS</span><h3>Hand Embroidery</h3><p class="muted">Embroidery on sarees and blouses. Works from a centre or at home.</p><p class="muted"><b>Training:</b> Ask your local centre about dates.</p><button class="btn o" style="min-height:40px;padding:8px 14px" data-say="Hand embroidery skill. Embroidery on sarees and blouses. Works from a centre or at home.">Hear details</button></article>
+      <article class="sk" data-level="strong"><span class="lvl">CRAFT</span><h3>Pottery &amp; Clay Craft</h3><p class="muted">Shaping, drying and painting clay diyas and pots with a trainer.</p><p class="muted"><b>Training:</b> Ask your local centre about dates.</p><button class="btn o" style="min-height:40px;padding:8px 14px" data-say="Pottery and clay craft skill. Shaping, drying and painting clay diyas and pots.">Hear details</button></article>
+      <article class="sk" data-level="steady"><span class="lvl">PACKING</span><h3>Packing &amp; Quality Checking</h3><p class="muted">Careful packing and checking of products for shops and factories.</p><p class="muted"><b>Training:</b> Ask your local centre about dates.</p><button class="btn o" style="min-height:40px;padding:8px 14px" data-say="Packing and quality checking skill. Careful packing and checking of products.">Hear details</button></article>
+      <article class="sk" data-level="steady building"><span class="lvl">CRAFT</span><h3>Paper Bags &amp; Handicrafts</h3><p class="muted">Folding and gluing eco-friendly bags and small handicrafts, often from home.</p><p class="muted"><b>Training:</b> Ask your local centre about dates.</p><button class="btn o" style="min-height:40px;padding:8px 14px" data-say="Paper bags and handicrafts skill. Folding and gluing eco-friendly bags at home.">Hear details</button></article>
+      <article class="sk" data-level="building strong"><span class="lvl">DIGITAL</span><h3>Basic Computer &amp; Phone Skills</h3><p class="muted">Using a smartphone, typing and simple office tasks. Helps with customer support jobs.</p><p class="muted"><b>Training:</b> Ask your local centre about dates.</p><button class="btn o" style="min-height:40px;padding:8px 14px" data-say="Basic computer and phone skills. Using a smartphone, typing and simple office tasks.">Hear details</button></article>
+    </div>
+    <p class="muted" style="margin-top:16px;">Course dates and locations are confirmed by your local centre. Call the toll-free helpline to ask.</p>
+  </section>
+
+  <section id="training" class="card" style="padding:33px;">
+    <div class="sh"><div><h2>Training Courses Near You</h2><p>Courses in your area. Contact the centre to confirm the next batch and what to bring.</p></div></div>
+    <div class="co-grid" style="margin-top:16px;">
+      <article class="card co"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Crimson Text',serif;font-size:20px;color:var(--tx)">Sam Works Garment Training</h3><span class="tag">Free</span></div>
+        <p>Garment training • Kannampalayam, Coimbatore</p><p>Duration: 5 months</p><p>Cost: Free</p><p>Contact: Coming soon</p></article>
+      <article class="card co"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Crimson Text',serif;font-size:20px;color:var(--tx)">SK Tailoring Course</h3><span class="tag">Tailoring</span></div>
+        <p>Tailoring course • Sulur, Coimbatore</p><p>Duration: 4 months</p><p>Cost: Coming soon</p><p>Contact: Coming soon</p></article>
+    </div>
+  </section>
+
+  <section id="status" class="card" style="padding:33px;">
+    <div class="sh"><div><h2>My Application Status</h2><p>Enter the 10-digit phone number you used when you applied.</p></div></div>
+    <form id="stForm" class="fm" novalidate>
+      <label for="stPhone">Phone Number</label>
+      <input id="stPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit phone number">
+      <div class="err" id="e-st"></div>
+      <button class="btn p" type="submit">Check Status</button>
+    </form>
+    <div id="stResult" role="status"></div>
+  </section>
+
+  <section id="companies">
+    <div class="sh"><div><h2>Employer Company Details</h2><p>Verified local employers who are hiring through HopeBridge.</p></div></div>
+    <div class="co-grid" style="margin-top:16px;">
+      <!-- SAMPLE DETAILS: replace with real employer information -->
+      <article class="card co"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Crimson Text',serif;font-size:20px;color:var(--tx)">Sri Meenakshi Textiles</h3><span class="tag">Verified</span></div>
+        <p>Textile boutique • Madurai</p><p>Employees: 45 • Hiring: 3 tailors</p><p>Contact: <span class="mono" style="color:var(--g)">0452-000-0001</span></p><p>Address: 12 Town Hall Road, Madurai</p></article>
+      <article class="card co"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Crimson Text',serif;font-size:20px;color:var(--tx)">Saravana Supermart</h3><span class="tag">Verified</span></div>
+        <p>Retail store • Chennai</p><p>Employees: 120 • Hiring: 4 store helpers</p><p>Contact: <span class="mono" style="color:var(--g)">044-000-0002</span></p><p>Address: 5 Anna Salai, Chennai</p></article>
+      <article class="card co"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Crimson Text',serif;font-size:20px;color:var(--tx)">Tamil Nadu Solar Works</h3><span class="tag">Verified</span></div>
+        <p>Solar &amp; electrical • Coimbatore</p><p>Employees: 60 • Hiring: 2 technicians</p><p>Contact: <span class="mono" style="color:var(--g)">0422-000-0003</span></p><p>Address: 88 Avinashi Road, Coimbatore</p></article>
+      <article class="card co"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Crimson Text',serif;font-size:20px;color:var(--tx)">Namma Care Services</h3><span class="tag">Verified</span></div>
+        <p>Customer support • Work from home</p><p>Employees: 200 • Hiring: 10 voice agents</p><p>Contact: <span class="mono" style="color:var(--g)">1800-000-0004</span></p><p>Address: Remote, Tamil Nadu</p></article>
+      <article class="card co"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Crimson Text',serif;font-size:20px;color:var(--tx)">AK Tailoring</h3><span class="tag">Verified</span></div>
+        <p>Tailoring • Madurai</p><p>Employees: 8 • Hiring: 2 tailors</p><p>Contact: <span class="mono" style="color:var(--g)">Coming soon</span></p><p>Address: Coming soon</p></article>
+      <article class="card co"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="font-family:'Crimson Text',serif;font-size:20px;color:var(--tx)">Company name coming soon</h3><span class="tag">Verified</span></div>
+        <p>Sector and city: coming soon</p><p>Employees and openings: coming soon</p><p>Contact: coming soon</p><p>Address: coming soon</p></article>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div><div class="fb"><i><span class="ms">eco</span></i><span>HopeBridge</span></div><p>Everyone deserves a chance to learn, work and earn. No education should never mean no opportunity.</p></div>
+  <div><h4>Quick Links</h4><a href="#jobs">Jobs Without Education</a><a href="#ability">Smart Ability Job Matching</a><a href="#skills">Free Skill Training &amp; Skill Passport</a><a href="#dash">Login &amp; Employer Portal</a></div>
+  <div><h4>Community Support</h4><p>Toll-Free Voice Help: <span class="mono" style="color:var(--g);font-weight:500">1800-419-2026</span></p><p>Languages: English • தமிழ் • हिन्दी</p></div>
+</div></footer>
+
+<button class="fab" data-say="Hello, I am Hope Assistant. How can I help you today?"><span class="ms">mic</span>Hope Assistant</button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="ft">
+  <div class="box">
+    <button class="round x" id="close" aria-label="Close"><span class="ms">close</span></button>
+    <h2 id="ft">Apply Now</h2>
+    <p style="font-size:15px;line-height:22px">Fill in 3 quick details and we will contact you.</p>
+    <form id="form" novalidate>
+      <label for="name">Full Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name">
+      <div class="err" id="e-name"></div>
+      <label for="phone">Phone Number</label>
+      <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit phone number">
+      <div class="err" id="e-phone"></div>
+      <label for="job">Job Applied For</label>
+      <input id="job" name="job" type="text" placeholder="e.g. Tailoring &amp; Stitching">
+      <div class="err" id="e-job"></div>
+      <button class="btn p" id="submit" type="submit">Submit Application</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwROz1u3ekJS7N4tv-VgIS57UN-_UaWF1UGTkntEmUXvGvrKpwh9WLyufpC1WL4_rNuLg/exec";
+  var $ = function (id) { return document.getElementById(id); };
+  var modal = $("modal"), form = $("form"), btn = $("submit"), msg = $("msg");
+  var LABEL = "Submit Application";
+
+  function openForm(job) {
+    form.reset(); clearErrors(); hideMsg();
+    if (job) $("job").value = job;
+    modal.classList.add("show");
+    $("name").focus();
+  }
+  function closeForm() { modal.classList.remove("show"); }
+  function clearErrors() {
+    ["name", "phone", "job"].forEach(function (k) { $("e-" + k).textContent = ""; $(k).classList.remove("bad"); });
+  }
+  function hideMsg() { msg.className = "msg"; msg.textContent = ""; }
+  function showSuccess() {
+    msg.className = "msg ok";
+    msg.textContent = "Thank you! Your application has been saved.";
+    form.reset();
+  }
+  function showError() {
+    msg.className = "msg no";
+    msg.textContent = "Sorry, we could not save your application. Please check your internet and try again.";
+  }
+  function fail(k, t) { $("e-" + k).textContent = t; $(k).classList.add("bad"); return false; }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-apply]");
+    if (a) { openForm(a.getAttribute("data-apply")); return; }
+    var s = e.target.closest("[data-say]");
+    if (s && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(s.getAttribute("data-say")));
+    }
+    var l = e.target.closest(".lang button");
+    if (l) {
+      document.querySelectorAll(".lang button").forEach(function (b) { b.classList.remove("on"); });
+      l.classList.add("on");
+    }
+  });
+  $("close").addEventListener("click", closeForm);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeForm(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeForm(); });
+  $("phone").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 10); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearErrors(); hideMsg();
+    var name = $("name").value.trim(), phone = $("phone").value.trim(), job = $("job").value.trim();
+    var ok = true;
+    if (!name) ok = fail("name", "Please enter your full name.");
+    if (!/^\d{10}$/.test(phone)) ok = fail("phone", "Phone number must be exactly 10 digits.");
+    if (!job) ok = fail("job", "Please enter the job you are applying for.");
+    if (!ok) return;
+
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, phone: phone, job: job });
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(function () { showSuccess(); })
+      .catch(function () { showError(); })
+      .then(function () { btn.disabled = false; btn.textContent = LABEL; });
+  });
+  // ---- Work ability check (local only, not saved) ----
+  var abForm = $("abForm");
+  if (abForm) abForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    ["ht", "wt", "e-ab"].forEach(function (k) { if ($(k)) { $(k).classList ? $(k).classList.remove("bad") : null; } });
+    $("e-ht").textContent = ""; $("e-wt").textContent = ""; $("e-ab").textContent = "";
+    var ht = parseFloat($("ht").value), wt = parseFloat($("wt").value), ok = true, total = 0;
+    if (!(ht >= 120 && ht <= 220)) { $("e-ht").textContent = "Enter a height between 120 and 220 cm."; ok = false; }
+    if (!(wt >= 30 && wt <= 150)) { $("e-wt").textContent = "Enter a weight between 30 and 150 kg."; ok = false; }
+    for (var i = 1; i <= 5; i++) {
+      var v = parseInt($("q" + i).value, 10);
+      if (!v) { ok = false; } else { total += v; }
+    }
+    var out = $("abResult");
+    if (!ok) { $("e-ab").textContent = "Please check your height and weight and answer all 5 questions."; out.className = ""; out.textContent = ""; return; }
+    var avg = total / 5, band, text;
+    if (avg >= 4) {
+      band = "Strong focus and teamwork";
+      text = "Good matches: Hand Embroidery, Pottery &amp; Clay Craft, Tailoring &amp; Stitching, and Namma Care Services.";
+    } else if (avg >= 3) {
+      band = "Steady and reliable";
+      text = "Good matches: Incense &amp; Candle Packing, Paper Bags &amp; Handicrafts, Garment Finishing &amp; Packing.";
+    } else {
+      band = "Building your confidence";
+      text = "We suggest starting with free skill training in craft or computer basics, then applying for jobs.";
+    }
+    out.className = "res";
+    out.innerHTML = "<b>Result: " + band + "</b><br>Score: " + avg.toFixed(1) + " out of 5. " + text + "<br><small>This result is saved only on this page. It is not a medical assessment.</small>";
+  });
+
+  // Highlight skills matching the ability result (uses the same band as the result above)
+  var skillBand = null;
+  document.querySelectorAll("#abForm select").forEach(function (sel) {
+    sel.addEventListener("change", function () { skillBand = null; });
+  });
+  var abFormEl = $("abForm");
+  if (abFormEl) abFormEl.addEventListener("submit", function () {
+    setTimeout(function () {
+      var txt = $("abResult").textContent || "";
+      var band = /Strong/.test(txt) ? "strong" : /Steady/.test(txt) ? "steady" : "building";
+      document.querySelectorAll("#skills .sk").forEach(function (card) {
+        var levels = card.getAttribute("data-level").split(" ");
+        card.classList.toggle("rec", levels.indexOf(band) !== -1);
+      });
+    }, 0);
+  });
+
+  // ---- My application status (reads from Apps Script) ----
+  var stForm = $("stForm");
+  if (stForm) stForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var phone = $("stPhone").value.trim();
+    $("e-st").textContent = "";
+    var out = $("stResult");
+    if (!/^\d{10}$/.test(phone)) { $("e-st").textContent = "Enter the 10-digit phone number you applied with."; return; }
+    out.className = "res"; out.textContent = "Checking…";
+    var url = SCRIPT_URL + "?" + new URLSearchParams({ action: "status", phone: phone });
+    fetch(url)
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        out.textContent = "";
+        if (!d.success) { out.className = "res warn"; out.textContent = "Could not check status right now. Please try again."; return; }
+        if (!d.applications || d.applications.length === 0) { out.className = "res warn"; out.textContent = "No applications found for this phone number yet."; return; }
+        out.className = "";
+        d.applications.forEach(function (a) {
+          var box = document.createElement("div");
+          box.className = "appl";
+          var t = document.createElement("b"); t.textContent = a.job; box.appendChild(t);
+          var s = document.createElement("span"); s.textContent = "Applied: " + a.date; box.appendChild(s);
+          var st = document.createElement("span"); st.textContent = "Status: " + a.status; box.appendChild(st);
+          out.appendChild(box);
+        });
+      })
+      .catch(function () { out.className = "res warn"; out.textContent = "Could not check status. Check your internet and try again."; });
+  });
+})();
+</script>
+</body>
+</html>
